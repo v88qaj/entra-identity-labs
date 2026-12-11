@@ -86,6 +86,7 @@ function Get-RandomPassword {
 
 # --- Connect -----------------------------------------------------------------
 $scopes = @(
+    'Domain.Read.All'
     'User.ReadWrite.All'
     'Group.ReadWrite.All'
     'RoleManagement.ReadWrite.Directory'
@@ -96,7 +97,10 @@ $scopes = @(
 Connect-MgGraph -Scopes $scopes -NoWelcome
 
 # Use the initial *.onmicrosoft.com domain: never federated, never removed
-$domain = (Get-MgDomain -All | Where-Object IsInitial).Id
+$domain = Get-MgDomain -All | Where-Object IsInitial | Select-Object -ExpandProperty Id
+if (-not $domain) {
+    throw 'Could not read the initial *.onmicrosoft.com domain. Check that the Domain.Read.All scope was granted.'
+}
 $upn    = "$AccountName@$domain"
 Write-Verbose "Target UPN: $upn"
 

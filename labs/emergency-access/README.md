@@ -18,9 +18,11 @@ Each step checks what already exists, so the script can be re-run safely.
 
 Sign in with a **Global Administrator**. The script requests these Microsoft Graph scopes:
 
-`User.ReadWrite.All`, `Group.ReadWrite.All`, `RoleManagement.ReadWrite.Directory`, `Policy.Read.All`, `Policy.ReadWrite.ConditionalAccess`, `UserAuthenticationMethod.ReadWrite.All`
+`Domain.Read.All`, `User.ReadWrite.All`, `Group.ReadWrite.All`, `RoleManagement.ReadWrite.Directory`, `Policy.Read.All`, `Policy.ReadWrite.ConditionalAccess`, `UserAuthenticationMethod.ReadWrite.All`
 
 Temporary Access Pass and Passkey (FIDO2) must be enabled in **Authentication methods > Policies** for the target user.
+
+If you were already connected with fewer scopes, run `Disconnect-MgGraph` first, so the new scopes are requested at sign-in.
 
 ## Usage
 
