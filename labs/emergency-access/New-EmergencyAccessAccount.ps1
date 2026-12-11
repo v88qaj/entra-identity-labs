@@ -40,6 +40,11 @@
 .EXAMPLE
     ./New-EmergencyAccessAccount.ps1 -AccountName ea-adm01 -DisplayName "EA Admin 01" -IssueTemporaryAccessPass
 
+.NOTES
+    Author     : v88qaj (https://github.com/v88qaj)
+    Repository : https://github.com/v88qaj/entra-identity-labs
+    License    : MIT
+
 .LINK
     https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access
 #>
