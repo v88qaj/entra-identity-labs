@@ -1,0 +1,24 @@
+# Never commit tenant data, secrets or script output
+*.csv
+*.json
+!**/samples/*.json
+*.log
+*.xml
+*.txt
+!requirements.txt
+.env
+*.env
+*.pfx
+*.pem
+*.cer
+*.key
+output/
+exports/
+transcripts/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
