@@ -44,6 +44,10 @@
     https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access
 #>
 
+# Write-Host is intentional: interactive, colored console output, and secrets are
+# shown on screen only, never sent down the pipeline where they could be captured.
+[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingWriteHost', '',
+    Justification = 'Interactive script; secrets must not reach the pipeline.')]
 [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
 param(
     [Parameter(Mandatory)]
@@ -71,7 +75,7 @@ $GlobalAdminRoleId = '62e90394-69f5-4237-9190-012177145e10'
 
 if (-not $DisplayName) { $DisplayName = $AccountName }
 
-function New-StrongPassword {
+function Get-RandomPassword {
     # Cryptographically random password; excludes look-alike characters (0/O, 1/l/I)
     param([int] $Length = 64)
     $chars = [char[]]'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*-_=+'
@@ -104,7 +108,7 @@ if ($user) {
     Write-Host "User already exists: $upn" -ForegroundColor Yellow
 }
 elseif ($PSCmdlet.ShouldProcess($upn, 'Create cloud-only emergency access user')) {
-    $password = New-StrongPassword
+    $password = Get-RandomPassword
     $user = New-MgUser -DisplayName $DisplayName -UserPrincipalName $upn -MailNickname $AccountName `
         -AccountEnabled -UsageLocation $UsageLocation `
         -PasswordProfile @{ Password = $password; ForceChangePasswordNextSignIn = $false }
