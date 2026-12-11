@@ -14,6 +14,14 @@ Creates a cloud-only emergency access account that follows Microsoft's guidance 
 
 Each step checks what already exists, so the script can be re-run safely.
 
+## Required modules
+
+```powershell
+Install-Module Microsoft.Graph.Authentication, Microsoft.Graph.Users, Microsoft.Graph.Groups,
+  Microsoft.Graph.Identity.SignIns, Microsoft.Graph.Identity.DirectoryManagement,
+  Microsoft.Graph.Identity.Governance -Scope AllUsers
+```
+
 ## Required permissions
 
 Sign in with a **Global Administrator**. The script requests these Microsoft Graph scopes:
@@ -37,7 +45,7 @@ If you were already connected with fewer scopes, run `Disconnect-MgGraph` first,
 ./New-EmergencyAccessAccount.ps1 -AccountName ea-adm02 -DisplayName "EA Admin 02" -IssueTemporaryAccessPass
 ```
 
-The password and the TAP are shown **once** on screen and never written to disk. Store the password in your vault or physical safe immediately.
+The password (right after the user is created) and the TAP (at the end) are shown **once** on screen and never written to disk. Store the password in your vault or physical safe immediately.
 
 ## After running the script
 

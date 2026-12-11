@@ -1,5 +1,5 @@
 #Requires -Version 7.4
-#Requires -Modules Microsoft.Graph.Authentication, Microsoft.Graph.Users, Microsoft.Graph.Groups, Microsoft.Graph.Identity.SignIns, Microsoft.Graph.Identity.DirectoryManagement
+#Requires -Modules Microsoft.Graph.Authentication, Microsoft.Graph.Users, Microsoft.Graph.Groups, Microsoft.Graph.Identity.SignIns, Microsoft.Graph.Identity.DirectoryManagement, Microsoft.Graph.Identity.Governance
 
 <#
 .SYNOPSIS
@@ -117,6 +117,9 @@ elseif ($PSCmdlet.ShouldProcess($upn, 'Create cloud-only emergency access user')
         -AccountEnabled -UsageLocation $UsageLocation `
         -PasswordProfile @{ Password = $password; ForceChangePasswordNextSignIn = $false }
     Write-Host "Created user: $upn" -ForegroundColor Green
+    # Show the password immediately: if a later step fails, it is not lost
+    Write-Host "`n=== Store this password now. It will not be shown again. ===" -ForegroundColor Cyan
+    Write-Host "Password : $password`n"
 }
 
 # --- 2. Role-assignable exclusion group --------------------------------------
@@ -188,10 +191,9 @@ if ($IssueTemporaryAccessPass -and $user -and
     }
 }
 
-# --- Secrets: shown once, never written to disk ------------------------------
-if ($password -or $tap) {
-    Write-Host "`n=== Store these values now. They will not be shown again. ===" -ForegroundColor Cyan
-    if ($password) { Write-Host "Password : $password" }
-    if ($tap)      { Write-Host "TAP      : $($tap.TemporaryAccessPass)  (expires in $TapLifetimeMinutes min, single use)" }
+# --- TAP: shown once, never written to disk ---------------------------------
+if ($tap) {
+    Write-Host "`n=== Store this TAP now. It will not be shown again. ===" -ForegroundColor Cyan
+    Write-Host "TAP      : $($tap.TemporaryAccessPass)  (expires in $TapLifetimeMinutes min, single use)"
     Write-Host "Next     : register a passkey at https://mysignins.microsoft.com/security-info`n" -ForegroundColor Cyan
 }
